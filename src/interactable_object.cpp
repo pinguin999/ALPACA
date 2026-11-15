@@ -51,14 +51,13 @@ bool InteractableObject::step(bool force) {
             return false;
         }
 
-        // TODO Double Click on Objekts
         if (_game->pointer && (_game->pointer->primaryPressed()
 #ifndef NDEBUG
                                || _game->pointer->secondaryPressed())
 #else
                                    )
 #endif
-            && visible && !_game->pointer->isPrimaryAlreadyHandled()) {
+            && visible && !_game->pointer->isPrimaryAlreadyHandled() && !parent) { // assumes that parent is the pointer
             jngl::Vec2 click_position = _game->pointer->getWorldPosition();
             if (abs_position) {
                 click_position = _game->pointer->getPosition();
