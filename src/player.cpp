@@ -75,6 +75,7 @@ void Player::addTargetPositionImmediately(jngl::Vec2 target, std::optional<sol::
             }
         } else if (callback) {
             (*callback)(); // we're already at target position, call the callback immediately
+            target_position = position;
         }
     }
 }
