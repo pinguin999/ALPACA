@@ -349,7 +349,6 @@ void Game::step() {
     removeObjects();
 }
 
-#if (!defined(NDEBUG) && !defined(ANDROID) && (!defined(TARGET_OS_IOS) || TARGET_OS_IOS == 0) && !defined(__EMSCRIPTEN__))
 // Get current date/time, format is YYYY-MM-DD.HH:mm:ss
 static std::string currentDateTime() {
     const time_t now = time(nullptr);
@@ -362,7 +361,6 @@ static std::string currentDateTime() {
 
     return buf;
 }
-#endif
 
 #ifndef NDEBUG
 void Game::debugStep() {

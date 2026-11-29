@@ -4,6 +4,8 @@ android {
     sourceSets {
         main {
             assets.srcDirs = ["../../../../data"]
+            // JNGL's Java helper, needed by jngl::errorMessage() to show a dialog:
+            java.srcDirs += ["../../java"]
         }
     }
     signingConfigs {
@@ -17,7 +19,7 @@ android {
     defaultConfig {
         applicationId = 'com.alpaca.game'
         minSdkVersion 21
-        targetSdkVersion 33
+        targetSdkVersion 36
         externalNativeBuild {
             cmake {
                 arguments "-DANDROID_STL=c++_shared"
@@ -37,18 +39,18 @@ android {
     }
     externalNativeBuild {
         cmake {
-            version '3.18.0+'
+            version '3.26.0+'
             path '../../CMakeLists.txt'
         }
     }
-    compileSdkVersion 33
+    compileSdkVersion 36
     productFlavors {
     }
-    ndkVersion '26.1.10909125'
+    ndkVersion '29.0.14206865'
     namespace 'com.alpaca.game'
 }
 
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
-    implementation 'com.google.oboe:oboe:1.7.0'
+    implementation 'com.google.oboe:oboe:1.10.0'
 }
