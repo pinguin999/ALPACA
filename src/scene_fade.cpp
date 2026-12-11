@@ -11,7 +11,6 @@ SceneFade::SceneFade(std::shared_ptr<jngl::Work> game,
     if (ambientSound) {
         AudioManager::handle().fadeLoopAmbient(ambientSound.value());
     }
-
 }
 
 SceneFade::~SceneFade() {

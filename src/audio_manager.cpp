@@ -23,7 +23,6 @@ void AudioManager::step() {
             Channels::handle().ambient.setVolume(ambientVolume + ambientFadeStep.value() * (0.0f - ambientVolume));
         }
     }
-
 }
 
 void AudioManager::fadeLoopMuisc(const std::string& filePath) {
