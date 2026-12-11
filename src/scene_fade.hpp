@@ -4,7 +4,7 @@
 
 class SceneFade : public jngl::Work {
 public:
-    SceneFade(std::shared_ptr<jngl::Work> game, std::function<void()> loadScene, std::optional<std::string> backgroundMusic);
+    SceneFade(std::shared_ptr<jngl::Work> game, std::function<void()> loadScene, std::optional<std::string> backgroundMusic, std::optional<std::string> ambientSound);
     ~SceneFade() override;
 
     void step() override;
@@ -14,5 +14,6 @@ private:
     std::function<void()> loadScene;
     std::shared_ptr<jngl::Work> game;
     std::optional<std::string> backgroundMusic;
+    std::optional<std::string> ambientSound;
     float alpha = 0;
 };

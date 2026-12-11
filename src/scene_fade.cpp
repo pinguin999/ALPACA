@@ -3,11 +3,15 @@
 #include "audio_manager.hpp"
 
 SceneFade::SceneFade(std::shared_ptr<jngl::Work> game,
-                     std::function<void()> loadScene, std::optional<std::string> backgroundMusic)
-: loadScene(std::move(loadScene)), game(std::move(game)), backgroundMusic(backgroundMusic) {
+                     std::function<void()> loadScene, std::optional<std::string> backgroundMusic, std::optional<std::string> ambientSound)
+: loadScene(std::move(loadScene)), game(std::move(game)), backgroundMusic(backgroundMusic), ambientSound(ambientSound) {
     if (backgroundMusic) {
         AudioManager::handle().fadeLoopMuisc(backgroundMusic.value());
     }
+    if (ambientSound) {
+        AudioManager::handle().fadeLoopAmbient(ambientSound.value());
+    }
+
 }
 
 SceneFade::~SceneFade() {

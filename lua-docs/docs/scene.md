@@ -16,6 +16,7 @@ All the information is defined in a .json file. All scene files must be in `data
         }
     ],
     "backgroundMusic": "audio/ingame-action.ogg",
+    "ambientSound": "audio/ingame_loopable.ogg",
     "background": {
         "spine": "scene1"
     },
@@ -83,12 +84,22 @@ Example:
 
 ## BackgroundMusic
 
-ALPACA supports one background music song per scene. When you move to another scene, the music stops and the scene music is played. If several scenes have the same background music, the music will continue to play instead of starting from the beginning.
+ALPACA supports one background music song per scene. When you move to another scene, the music fades out and the new scenes music fades in. If several scenes have the same background music, the music will continue to play instead of starting from the beginning.
 
 Example:
 
 ```json
     "backgroundMusic": "audio/ingame-action.ogg",
+```
+
+## ambientSound
+
+ALPACA supports one ambient sound per scene. When you move to another scene, the sound fades out and the new scenes sound fades in. If several scenes have the same ambient sound, the sound will continue to play instead of starting from the beginning.
+
+Example:
+
+```json
+    "ambientSound": "audio/ingame_loopable.ogg",
 ```
 
 ## Background

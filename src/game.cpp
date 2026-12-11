@@ -203,9 +203,15 @@ void Game::loadSceneWithFade(const std::string& level) {
             backgroundMusic = nextSceneJson["backgroundMusic"].as<std::string>();
         }
 
+        // Dirty way to get the background audio for the next scene
+        std::optional<std::string> ambientSound;
+        if (nextSceneJson["ambientSound"].IsDefined() && !nextSceneJson["ambientSound"].IsNull()) {
+            ambientSound = nextSceneJson["ambientSound"].as<std::string>();
+        }
+
         jngl::setScene<SceneFade>(shared_from_this(), [this, level]() {
             loadScene(level);
-        }, backgroundMusic);
+        }, backgroundMusic, ambientSound);
     } else {
         loadScene(level);
     }

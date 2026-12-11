@@ -164,10 +164,10 @@ Scene::Scene(const std::string& fileName, const std::shared_ptr<Game>& game)
         this->backgroundMusic = {};
     }
 
-    if (json["ambientMusic"].IsDefined() && !json["ambientMusic"].IsNull()) {
-        this->ambientMusic = json["ambientMusic"].as<std::vector<std::string>>();
+    if (json["ambientSound"].IsDefined() && !json["ambientSound"].IsNull()) {
+        this->ambientSound = json["ambientSound"].as<std::string>();
     } else {
-        this->ambientMusic.clear();
+        this->ambientSound = {};
     }
 
     if (!(*game->lua_state)["inactivLayerBorder"].valid()) {
@@ -263,8 +263,10 @@ void Scene::playMusic() {
         } else {
             AudioManager::handle().stopMusic();
         }
-        for (const auto& ambient : ambientMusic) {
-            AudioManager::handle().loopAmbient(ambient);
+        if (ambientSound.has_value()) {
+            AudioManager::handle().loopAmbient(ambientSound.value());
+        } else {
+            AudioManager::handle().stopAmbient();
         }
     }
 }

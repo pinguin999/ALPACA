@@ -930,6 +930,20 @@ void Game::setupLuaFunctions() {
         return jngl::getVolume();
     });
 
+    /// Replace the ambient sound with a new file
+    /// string file: The audio file
+    lua_state->set_function("SetAmbientSound",
+                            [](const LuaAudio& file) {
+        AudioManager::handle().loopAmbient(file);
+    });
+
+    /// Replace the background music with a new file
+    /// string file: The audio file
+    lua_state->set_function("SetBackgroundMusic",
+                            [](const LuaAudio& file) {
+        AudioManager::handle().loopMusic(file);
+    });
+
     /// Get the objects ID
     /// returns: the name as string
     lua_state->set_function("GetID",
