@@ -32,7 +32,7 @@ bool Background::stepClickableRegions(bool force) {
 
         if (!force && _game->getInactivLayerBorder() > layer) {
 
-            if (_game->pointer == nullptr){
+            if (_game->pointer == nullptr) {
                 return false;
             }
 
@@ -40,8 +40,7 @@ bool Background::stepClickableRegions(bool force) {
                 auto close_inventory = jngl::readAsset("scripts/close_inventory.lua");
                 if (!close_inventory) {
                     jngl::error("Can not load lua script close_inventory");
-                }
-                else {
+                } else {
                     auto script = close_inventory.str();
                     jngl::log("lua", "close inventory script");
                     auto result = _game->lua_state->safe_script(script, sol::script_pass_on_error, "@scripts/close_inventory.lua");
