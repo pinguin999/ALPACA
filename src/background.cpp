@@ -5,6 +5,7 @@
 #include "skeleton_drawable.hpp"
 
 #include <cmath>
+#include <cstddef>
 
 Background::Background(const std::shared_ptr<Game>& game, const std::string& spine_file)
 : SpineObject(game, spine_file, "Background") {
@@ -30,6 +31,27 @@ bool Background::stepClickableRegions(bool force) {
         }
 
         if (!force && _game->getInactivLayerBorder() > layer) {
+
+            if (_game->pointer == nullptr){
+                return false;
+            }
+
+            if (_game->pointer->secondaryPressed()) {
+                auto close_inventory = jngl::readAsset("scripts/close_inventory.lua");
+                if (!close_inventory) {
+                    jngl::error("Can not load lua script close_inventory");
+                }
+                else {
+                    auto script = close_inventory.str();
+                    jngl::log("lua", "close inventory script");
+                    auto result = _game->lua_state->safe_script(script, sol::script_pass_on_error, "@scripts/close_inventory.lua");
+                    if (!result.valid()) {
+                        const sol::error err = result;
+                        jngl::error(err.what());
+                    }
+                }
+            }
+
             return false;
         }
 
