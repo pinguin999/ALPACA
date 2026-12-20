@@ -969,6 +969,7 @@ if __name__ == "__main__":
     LuaDocsGen().render("lua.cpp")
     print(colored("Convert sucess", "green"))
     patterns_src = ["*.spine", "*.lua", "*.json", "*.schnack", "*.ogg", "*.frag"]
+    patterns_src += [f"**/{p}" for p in patterns_src]
     ignore_patterns = None
     ignore_directories = False
     case_sensitive = True
